@@ -1,0 +1,24 @@
+{
+  "name": "@stda/functions-writer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Isolated deployment worker: approval validation, disabled-state import, report-only PATCH, verification, and recovery. Separate managed identity from the reader app.",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc -p . && func extensions install --nowait || true",
+    "watch": "tsc -p . -w",
+    "start": "func start",
+    "test": "node --test dist/**/*.test.js",
+    "lint": "tsc -p . --noEmit"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.5.1",
+    "@azure/identity": "^4.4.1",
+    "@azure/data-tables": "^13.2.2",
+    "@stda/shared": "0.1.0"
+  },
+  "devDependencies": {
+    "azure-functions-core-tools": "^4.0.6610",
+    "typescript": "^5.5.4"
+  }
+}

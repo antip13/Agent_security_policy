@@ -1,0 +1,65 @@
+{
+  "$schema": "https://example.invalid/schemas/stda-catalog-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "reviewedBy": "TBD — security owner sign-off required before use",
+  "reviewedOn": null,
+  "sourceRepository": {
+    "name": "ALSO-security-policy-templates-navigator",
+    "url": "https://github.com/coc-ms/ALSO-security-policy-templates-navigator",
+    "navigatorUrl": "https://coc-ms.github.io/ALSO-security-policy-templates-navigator/",
+    "allowlisted": true
+  },
+  "candidates": [
+    {
+      "id": "BP-CA200",
+      "displayName": "Internal-user MFA baseline",
+      "category": "conditional-access",
+      "templatePath": "REPLACE_WITH_REVIEWED_PATH/CA200.json",
+      "pinnedCommitSha": "REPLACE_WITH_PINNED_COMMIT_SHA",
+      "contentSha256": "REPLACE_WITH_SHA256_OF_PINNED_FILE",
+      "license": "REPLACE_WITH_UPSTREAM_LICENSE_ID",
+      "prerequisites": [
+        "Entra ID P1 (or Business Premium equivalent) licensed for in-scope users",
+        "Pilot group confirmed by customer",
+        "Emergency-access account exclusions confirmed"
+      ],
+      "requiredLicenses": ["AAD_PREMIUM"],
+      "deploymentState": "disabled",
+      "reportOnlyEligible": true,
+      "notes": "Must only target the approved pilot group; no tenant-wide assignment in the MVP."
+    },
+    {
+      "id": "BP-CA002",
+      "displayName": "Legacy authentication block",
+      "category": "conditional-access",
+      "templatePath": "REPLACE_WITH_REVIEWED_PATH/CA002.json",
+      "pinnedCommitSha": "REPLACE_WITH_PINNED_COMMIT_SHA",
+      "contentSha256": "REPLACE_WITH_SHA256_OF_PINNED_FILE",
+      "license": "REPLACE_WITH_UPSTREAM_LICENSE_ID",
+      "prerequisites": [
+        "Entra ID P1 (or Business Premium equivalent) licensed for in-scope users",
+        "Emergency-access account exclusions confirmed"
+      ],
+      "requiredLicenses": ["AAD_PREMIUM"],
+      "deploymentState": "disabled",
+      "reportOnlyEligible": true,
+      "notes": "Overlap check required against any existing legacy-auth-related CA policy."
+    },
+    {
+      "id": "BP-CA000",
+      "displayName": "Existing-MFA overlap/skip fixture",
+      "category": "conditional-access",
+      "templatePath": "REPLACE_WITH_REVIEWED_PATH/CA000.json",
+      "pinnedCommitSha": "REPLACE_WITH_PINNED_COMMIT_SHA",
+      "contentSha256": "REPLACE_WITH_SHA256_OF_PINNED_FILE",
+      "license": "REPLACE_WITH_UPSTREAM_LICENSE_ID",
+      "prerequisites": [
+        "Used to validate overlap detection logic; not intended as a standalone customer deliverable"
+      ],
+      "requiredLicenses": ["AAD_PREMIUM"],
+      "deploymentState": "disabled",
+      "reportOnlyEligible": false,
+      "notes": "Fixture candidate for exercising the overlap/skip control test (see pilot-evidence-plan.md)."
+    }
+  ]
+}

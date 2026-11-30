@@ -1,0 +1,20 @@
+{
+  "name": "security-template-deployment-agent",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Security Template Deployment Agent - MVP: GitHub-hosted Conditional Access templates adapted into reviewable, approved tenant change plans.",
+  "workspaces": [
+    "src/shared",
+    "src/functions-reader",
+    "src/functions-writer",
+    "src/console"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

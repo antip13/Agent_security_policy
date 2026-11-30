@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        workspace:
+          - src/shared
+          - src/functions-reader
+          - src/functions-writer
+          - src/console
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install workspace dependencies
+        run: npm install --workspaces --if-present
+
+      - name: Build ${{ matrix.workspace }}
+        run: npm run build --workspace ${{ matrix.workspace }} --if-present
+
+      - name: Lint ${{ matrix.workspace }}
+        run: npm run lint --workspace ${{ matrix.workspace }} --if-present
+
+      - name: Test ${{ matrix.workspace }}
+        run: npm run test --workspace ${{ matrix.workspace }} --if-present
+
+  validate-bicep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Bicep
+        uses: azure/cli@v2
+        with:
+          inlineScript: |
+            az bicep build --file infra/main.bicep
+
+  validate-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate catalog manifest is well-formed JSON
+        run: python -m json.tool catalog/manifest.json > /dev/null

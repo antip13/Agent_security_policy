@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Template Deployment Agent — Operator Console</title>
+  </head>
+  <body>
+    <main id="app">
+      <h1>Security Template Deployment Agent</h1>
+      <p>
+        Status: <strong>proposed MVP scaffold</strong> — non-production tenant, three allowlisted
+        Conditional Access candidates, import in disabled state only.
+      </p>
+      <section id="signed-out">
+        <button id="sign-in">Sign in with Microsoft Entra</button>
+      </section>
+      <section id="signed-in" hidden>
+        <p>Signed in as <span id="user-name"></span></p>
+        <h2>1. Discover tenant state</h2>
+        <button id="run-discover">Run discovery</button>
+        <pre id="discover-output"></pre>
+
+        <h2>2. Generate plan</h2>
+        <button id="run-plan">Generate plan for BP-CA200, BP-CA002</button>
+        <pre id="plan-output"></pre>
+
+        <h2>3. Approve &amp; deploy (disabled import)</h2>
+        <button id="run-approve-deploy" disabled>Approve and deploy (requires SecurityApprover role)</button>
+        <pre id="deploy-output"></pre>
+
+        <h2>4. Verify</h2>
+        <button id="run-verify" disabled>Verify created objects</button>
+        <pre id="verify-output"></pre>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

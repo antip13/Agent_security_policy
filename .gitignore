@@ -1,0 +1,13 @@
+node_modules/
+dist/
+out/
+bin/
+obj/
+*.log
+.env
+.env.*
+local.settings.json
+.azure/
+.DS_Store
+*.swp
+coverage/

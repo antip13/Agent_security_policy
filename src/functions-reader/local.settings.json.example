@@ -1,0 +1,18 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "TENANT_ID": "REPLACE_WITH_NON_PRODUCTION_TENANT_ID",
+    "READER_MANAGED_IDENTITY_CLIENT_ID": "REPLACE_WITH_READER_IDENTITY_CLIENT_ID",
+    "CATALOG_REPO_OWNER": "coc-ms",
+    "CATALOG_REPO_NAME": "ALSO-security-policy-templates-navigator",
+    "CATALOG_MANIFEST_PATH": "../../catalog/manifest.json",
+    "FOUNDRY_ENDPOINT": "REPLACE_WITH_APPROVED_FOUNDRY_ENDPOINT",
+    "FOUNDRY_DEPLOYMENT_NAME": "REPLACE_WITH_APPROVED_MODEL_DEPLOYMENT",
+    "EVIDENCE_STORAGE_ACCOUNT_URL": "REPLACE_WITH_STORAGE_TABLE_ENDPOINT"
+  },
+  "Host": {
+    "CORS": "*"
+  }
+}

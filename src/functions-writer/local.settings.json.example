@@ -1,0 +1,15 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "TENANT_ID": "REPLACE_WITH_NON_PRODUCTION_TENANT_ID",
+    "WRITER_MANAGED_IDENTITY_CLIENT_ID": "REPLACE_WITH_WRITER_IDENTITY_CLIENT_ID",
+    "EVIDENCE_STORAGE_ACCOUNT_URL": "REPLACE_WITH_STORAGE_TABLE_ENDPOINT",
+    "APPROVAL_EXPIRY_MINUTES": "30",
+    "SECURITY_APPROVER_APP_ROLE": "SecurityApprover"
+  },
+  "Host": {
+    "CORS": "*"
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Architecture</title>
+<style>
+  @page { size: 1460px 920px; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 1400px;
+    height: 870px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f7f9fb;
+    position: relative;
+  }
+  .title {
+    position: absolute;
+    top: 22px;
+    left: 40px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1b1f23;
+  }
+  .subtitle {
+    position: absolute;
+    top: 58px;
+    left: 40px;
+    font-size: 14px;
+    color: #57606a;
+  }
+  .box {
+    position: absolute;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.35;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  }
+  .box h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+  }
+  .box p { margin: 0; color: #334; font-size: 12px; }
+  .user       { background: #fff3cd; border: 1.5px solid #e0a800; }
+  .ui         { background: #e7f0ff; border: 1.5px solid #3b78d8; }
+  .orchestrator { background: #d9e8ff; border: 2px solid #0b5fff; }
+  .tool       { background: #e6f7ee; border: 1.5px solid #1f9254; }
+  .ext        { background: #f1f1f1; border: 1.5px solid #8a8f98; }
+  .azure      { background: #eef2ff; border: 1.5px dashed #5b5fc7; }
+
+  svg { position: absolute; top: 0; left: 0; overflow: visible; }
+
+  .label {
+    position: absolute;
+    font-size: 11px;
+    color: #57606a;
+    background: #f7f9fb;
+    padding: 0 4px;
+  }
+
+  .legend {
+    position: absolute;
+    top: 840px;
+    left: 40px;
+    font-size: 11px;
+    color: #57606a;
+  }
+  .legend span { display: inline-block; margin-right: 18px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:middle; }
+</style>
+</head>
+<body>
+
+  <div class="title">Security Template Deployment Agent — Prototype Architecture</div>
+  <div class="subtitle">Single AI Foundry orchestrator agent + 3 internal tool-agents, human-approval gate before any Microsoft Graph write</div>
+
+  <!-- Arrows -->
+  <svg width="1400" height="980">
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#57606a"/>
+      </marker>
+    </defs>
+    <!-- user -> UI -->
+    <line x1="150" y1="165" x2="150" y2="195" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <!-- UI -> Orchestrator -->
+    <line x1="290" y1="235" x2="430" y2="235" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="430" y1="265" x2="290" y2="265" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <!-- Orchestrator -> tools (down) -->
+    <line x1="520" y1="300" x2="200" y2="390" stroke="#1f9254" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="560" y1="300" x2="560" y2="390" stroke="#1f9254" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="610" y1="300" x2="920" y2="390" stroke="#1f9254" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+    <!-- catalog tool -> ALSO navigator/github -->
+    <line x1="200" y1="470" x2="200" y2="545" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <!-- tenant tool -> entra device code -->
+    <line x1="560" y1="470" x2="560" y2="545" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <!-- deployment tool -> graph -->
+    <line x1="920" y1="470" x2="920" y2="545" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <!-- graph -> tenant resources -->
+    <line x1="920" y1="625" x2="920" y2="695" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+    <!-- orchestrator -> foundry model (right side) -->
+    <line x1="700" y1="250" x2="1120" y2="250" stroke="#5b5fc7" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="1120" y1="278" x2="700" y2="278" stroke="#5b5fc7" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+    <!-- host box encloses UI+orchestrator+tools: drawn via dashed rect below in HTML -->
+  </svg>
+
+  <!-- Approval gate emphasis arrow label -->
+  <div class="label" style="top:218px; left:300px;">chat request / response</div>
+  <div class="label" style="top:330px; left:230px;">tool calls (internal)</div>
+  <div class="label" style="top:500px; left:30px;">reads template metadata</div>
+  <div class="label" style="top:500px; left:565px;">device-code sign-in</div>
+  <div class="label" style="top:500px; left:775px;">deploy (post-approval only)</div>
+  <div class="label" style="top:655px; left:775px;">writes / reads policy</div>
+  <div class="label" style="top:225px; left:1125px;">model inference (gpt-4.1-mini)</div>
+
+  <!-- Dashed boundary: Azure Function App hosting UI + orchestrator + tools -->
+  <div class="box azure" style="top:188px; left:95px; width:950px; height:300px; z-index:0;"></div>
+  <div class="label" style="top:192px; left:400px; font-weight:600; color:#5b5fc7;">Azure Function App — agent runtime</div>
+
+  <!-- User -->
+  <div class="box user" style="top:110px; left:70px; width:160px;">
+    <h4>Security Engineer</h4>
+    <p>Partner / customer admin using the prototype test UI</p>
+  </div>
+
+  <!-- Web UI -->
+  <div class="box ui" style="top:200px; left:70px; width:220px; z-index:1;">
+    <h4>Web Chat UI</h4>
+    <p>Node/TypeScript · single conversation<br>Approve / Decline panel</p>
+  </div>
+
+  <!-- Orchestrator -->
+  <div class="box orchestrator" style="top:200px; left:430px; width:270px; z-index:1;">
+    <h4>Orchestrator Agent</h4>
+    <p>Azure AI Foundry Agent Service<br>gpt-4.1-mini · tool-calling loop</p>
+  </div>
+
+  <!-- Foundry model -->
+  <div class="box azure" style="top:220px; left:1120px; width:220px; z-index:1;">
+    <h4>Azure AI Foundry</h4>
+    <p>Model deployment<br>gpt-4.1-mini (100K TPM)</p>
+  </div>
+
+  <!-- Tool agents -->
+  <div class="box tool" style="top:390px; left:100px; width:200px; z-index:1;">
+    <h4>Catalog Connector (tool)</h4>
+    <p>list / match templates, prerequisites, deployment scripts</p>
+  </div>
+  <div class="box tool" style="top:390px; left:460px; width:200px; z-index:1;">
+    <h4>Tenant Discovery &amp; Plan (tool)</h4>
+    <p>device-code auth, read CA policies, fit-gap plan, conflict check</p>
+  </div>
+  <div class="box tool" style="top:390px; left:820px; width:200px; z-index:1;">
+    <h4>Deployment Engine (tool)</h4>
+    <p>render Graph payload → human approval → create policy (disabled)</p>
+  </div>
+
+  <!-- External systems -->
+  <div class="box ext" style="top:545px; left:80px; width:240px;">
+    <h4>ALSO Navigator + GitHub</h4>
+    <p>Security Policy Templates catalog &amp; linked repos</p>
+  </div>
+  <div class="box ext" style="top:545px; left:440px; width:240px;">
+    <h4>Entra ID</h4>
+    <p>Device-code delegated auth<br>least-privilege scopes</p>
+  </div>
+  <div class="box ext" style="top:545px; left:800px; width:240px;">
+    <h4>Microsoft Graph API</h4>
+    <p>Conditional Access policy read/write</p>
+  </div>
+
+  <!-- Customer tenant -->
+  <div class="box ext" style="top:695px; left:800px; width:240px; background:#fde8e8; border-color:#c33;">
+    <h4>Customer Microsoft 365 Tenant</h4>
+    <p>Conditional Access policies<br>deployed state: <b>disabled</b> by default</p>
+  </div>
+
+  <!-- Governance note -->
+  <div class="box ext" style="top:695px; left:70px; width:420px; background:#fff; border-style:dashed;">
+    <h4>Safety properties (enforced in code)</h4>
+    <p>• Human approval required before any Graph write<br>
+       • New policies always created in "Off" state<br>
+       • Least-privilege delegated permissions, no stored creds<br>
+       • Logical isolation per customer tenant</p>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:#fff3cd;border:1px solid #e0a800;"></i>Human</span>
+    <span><i class="dot" style="background:#e7f0ff;border:1px solid #3b78d8;"></i>UI</span>
+    <span><i class="dot" style="background:#d9e8ff;border:1px solid #0b5fff;"></i>Orchestrator agent</span>
+    <span><i class="dot" style="background:#e6f7ee;border:1px solid #1f9254;"></i>Tool-agents</span>
+    <span><i class="dot" style="background:#f1f1f1;border:1px solid #8a8f98;"></i>External systems</span>
+    <span><i class="dot" style="background:#eef2ff;border:1px dashed #5b5fc7;"></i>Azure hosting</span>
+  </div>
+
+</body>
+</html>

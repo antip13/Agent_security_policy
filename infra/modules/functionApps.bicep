@@ -1,4 +1,4 @@
-param location string
+﻿param location string
 param planName string
 param readerFunctionAppName string
 param writerFunctionAppName string
@@ -8,6 +8,8 @@ param writerIdentityResourceId string
 param writerIdentityClientId string
 param storageAccountName string
 param appInsightsConnectionString string
+@secure()
+param contentStorageConnectionString string
 
 resource plan 'Microsoft.Web/serverfarms@2023-01-01' = {
   name: planName
@@ -35,16 +37,18 @@ resource readerFunctionApp 'Microsoft.Web/sites@2023-01-01' = {
     serverFarmId: plan.id
     httpsOnly: true
     siteConfig: {
-      linuxFxVersion: 'NODE|20'
+      linuxFxVersion: 'Node|22'
       appSettings: [
         { name: 'FUNCTIONS_WORKER_RUNTIME', value: 'node' }
         { name: 'FUNCTIONS_EXTENSION_VERSION', value: '~4' }
-        { name: 'AzureWebJobsStorage__accountName', value: storageAccountName }
+        { name: 'AzureWebJobsStorage', value: contentStorageConnectionString }
+        { name: 'WEBSITE_CONTENTAZUREFILECONNECTIONSTRING', value: contentStorageConnectionString }
+        { name: 'WEBSITE_CONTENTSHARE', value: toLower('${readerFunctionAppName}-content') }
         { name: 'READER_MANAGED_IDENTITY_CLIENT_ID', value: readerIdentityClientId }
         { name: 'EVIDENCE_STORAGE_ACCOUNT_URL', value: 'https://${storageAccountName}.table.${environment().suffixes.storage}' }
         { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsightsConnectionString }
-        // Catalog/Foundry settings intentionally left as placeholders — populate after the
-        // allowlisted repo review and Foundry sign-off (docs/architecture.md §6).
+        // Catalog/Foundry settings intentionally left as placeholders â€” populate after the
+        // allowlisted repo review and Foundry sign-off (docs/architecture.md Â§6).
         { name: 'CATALOG_REPO_OWNER', value: 'coc-ms' }
         { name: 'CATALOG_REPO_NAME', value: 'ALSO-security-policy-templates-navigator' }
       ]
@@ -66,11 +70,13 @@ resource writerFunctionApp 'Microsoft.Web/sites@2023-01-01' = {
     serverFarmId: plan.id
     httpsOnly: true
     siteConfig: {
-      linuxFxVersion: 'NODE|20'
+      linuxFxVersion: 'Node|22'
       appSettings: [
         { name: 'FUNCTIONS_WORKER_RUNTIME', value: 'node' }
         { name: 'FUNCTIONS_EXTENSION_VERSION', value: '~4' }
-        { name: 'AzureWebJobsStorage__accountName', value: storageAccountName }
+        { name: 'AzureWebJobsStorage', value: contentStorageConnectionString }
+        { name: 'WEBSITE_CONTENTAZUREFILECONNECTIONSTRING', value: contentStorageConnectionString }
+        { name: 'WEBSITE_CONTENTSHARE', value: toLower('${writerFunctionAppName}-content') }
         { name: 'WRITER_MANAGED_IDENTITY_CLIENT_ID', value: writerIdentityClientId }
         { name: 'EVIDENCE_STORAGE_ACCOUNT_URL', value: 'https://${storageAccountName}.table.${environment().suffixes.storage}' }
         { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsightsConnectionString }

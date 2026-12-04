@@ -5,7 +5,7 @@
   "description": "Read-only discovery, catalog intake, and deterministic plan generation. No write-capable Graph scope.",
   "main": "dist/src/index.js",
   "scripts": {
-    "build": "tsc -p . && func extensions install --nowait || true",
+    "build": "tsc -p .",
     "watch": "tsc -p . -w",
     "start": "func start",
     "test": "node --test dist/**/*.test.js",

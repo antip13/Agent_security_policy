@@ -8,6 +8,10 @@ obj/
 .env.*
 local.settings.json
 .azure/
+.deploy/
 .DS_Store
 *.swp
 coverage/
+dist-bundle/
+*.zip
+*.publishprofile.xml

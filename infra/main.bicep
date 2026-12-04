@@ -43,6 +43,13 @@ module identities 'modules/identity.bicep' = {
   }
 }
 
+resource storageAccountRef 'Microsoft.Storage/storageAccounts@2023-01-01' existing = {
+  name: storageAccountName
+  dependsOn: [
+    storage
+  ]
+}
+
 module functionApps 'modules/functionApps.bicep' = {
   name: 'functionApps'
   params: {
@@ -56,6 +63,10 @@ module functionApps 'modules/functionApps.bicep' = {
     writerIdentityClientId: identities.outputs.writerIdentityClientId
     storageAccountName: storage.outputs.storageAccountName
     appInsightsConnectionString: monitoring.outputs.appInsightsConnectionString
+    // WEBSITE_CONTENTAZUREFILECONNECTIONSTRING requires an account-key connection string (the
+    // Azure Files content-share mount does not yet support the managed-identity-only path on
+    // Linux Consumption); scoped strictly to the platform-internal content share, not application data.
+    contentStorageConnectionString: 'DefaultEndpointsProtocol=https;AccountName=${storage.outputs.storageAccountName};AccountKey=${storageAccountRef.listKeys().keys[0].value};EndpointSuffix=${environment().suffixes.storage}'
   }
 }
 

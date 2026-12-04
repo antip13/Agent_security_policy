@@ -1,0 +1,26 @@
+{
+  "name": "@stda/agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Simplified prototype: a single orchestrator agent with three tool-agents (catalog, tenant-verify, deploy) that reads Conditional Access templates from the ALSO Security Policy Templates Navigator source repos and deploys them to a tenant via Microsoft Graph after explicit human approval.",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "npm run build && node dist/index.js",
+    "start:web": "node dist/webServer.js",
+    "dev:web": "npm run build && node dist/webServer.js"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.4.1",
+    "openai": "^4.68.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "@types/node": "^20.14.0",
+    "@types/express": "^4.17.21"
+  }
+}

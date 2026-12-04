@@ -5,7 +5,7 @@
   "description": "Isolated deployment worker: approval validation, disabled-state import, report-only PATCH, verification, and recovery. Separate managed identity from the reader app.",
   "main": "dist/src/index.js",
   "scripts": {
-    "build": "tsc -p . && func extensions install --nowait || true",
+    "build": "tsc -p .",
     "watch": "tsc -p . -w",
     "start": "func start",
     "test": "node --test dist/**/*.test.js",

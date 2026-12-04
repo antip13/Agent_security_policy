@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Security Template Deployment Agent — Test Walkthrough</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: Segoe UI, Arial, sans-serif; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .subtitle { color: #555; font-size: 12px; margin: 0 0 18px; }
+  .cover { margin-bottom: 8px; }
+  .meta { font-size: 11px; color: #666; margin-bottom: 20px; }
+  .step { page-break-inside: avoid; margin-bottom: 26px; }
+  .step h2 { font-size: 14px; margin: 0 0 4px; color: #0e639c; }
+  .step p.desc { font-size: 12px; margin: 0 0 8px; color: #333; }
+  .step img { width: 100%; max-width: 100%; border: 1px solid #ccc; border-radius: 4px; display: block; }
+  .badge { display: inline-block; background: #0e639c; color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 10px; margin-right: 6px; }
+  .page-break { page-break-before: always; }
+  footer { font-size: 10px; color: #999; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Security Template Deployment Agent — Test Walkthrough</h1>
+  <p class="subtitle">End-to-end prototype test: catalog lookup → tenant verification (device-code auth) → fit-gap plan → human approval → real Microsoft Graph deployment, confirmed in the Azure portal.</p>
+  <p class="meta">Prototype: single AI Foundry orchestrator agent (gpt-4.1-mini) with catalog / tenant-verify / deploy tool-agents · Web UI test run</p>
+</div>
+
+<div class="step">
+  <span class="badge">Step 1</span><h2>Web UI — initial state</h2>
+  <p class="desc">Local test UI loaded. Single shared chat conversation; no templates fetched yet.</p>
+  <img src="01-initial.png" />
+</div>
+
+<div class="step">
+  <span class="badge">Step 2</span><h2>Catalog lookup — "list templates"</h2>
+  <p class="desc">Orchestrator calls the catalog tool-agent, which reads the real Navigator source repo live from GitHub, and summarizes the available Conditional Access templates without dumping the raw catalog.</p>
+  <img src="02-list-templates.png" />
+</div>
+
+<div class="step">
+  <span class="badge">Step 3</span><h2>Tenant verification — device-code sign-in</h2>
+  <p class="desc">"verify my tenant" triggers delegated device-code authentication against Microsoft Graph. The code and verification URL are surfaced in the browser via Server-Sent Events.</p>
+  <img src="03-device-code-prompt.png" />
+</div>
+
+<div class="page-break"></div>
+
+<div class="step">
+  <span class="badge">Step 4</span><h2>Tenant verified</h2>
+  <p class="desc">After completing sign-in, the tenant tool-agent returns org info and existing Conditional Access policies (including a prior ALSO-catalog deployment), used later for overlap checking.</p>
+  <img src="04-tenant-verified.png" />
+</div>
+
+<div class="step">
+  <span class="badge">Step 5</span><h2>Deployment plan — fit/gap check</h2>
+  <p class="desc">"show me the plan for BP-ALSO-CA000" fetches the template, sanitizes it, forces disabled state, and checks for overlap with existing tenant policies (none found).</p>
+  <img src="05-plan.png" />
+</div>
+
+<div class="page-break"></div>
+
+<div class="step">
+  <span class="badge">Step 6</span><h2>Human approval gate</h2>
+  <p class="desc">"deploy BP-ALSO-CA000" raises a blocking approval panel showing the exact sanitized Graph payload that would be created — enforced in code, not left to the model. Nothing is written to the tenant until Approve is clicked.</p>
+  <img src="06-approval-panel.png" />
+</div>
+
+<div class="step">
+  <span class="badge">Step 7</span><h2>Deployment confirmed by the agent</h2>
+  <p class="desc">After approval, the deploy tool-agent POSTs the sanitized policy to Microsoft Graph and reports success, created in disabled state.</p>
+  <img src="07-deployed.png" />
+</div>
+
+<div class="page-break"></div>
+
+<div class="step">
+  <span class="badge">Step 8</span><h2>Independent proof — Azure Entra admin center</h2>
+  <p class="desc">Confirmed directly in the Conditional Access &gt; Policies blade of the Entra admin center: policy "BP-ALSO-CA000-Global-AllApps-AnyPlatform-Grant-RequireM…" exists, created by a user account, State = <b>Off</b> (disabled, as guaranteed by code), created 12/4/2026 — matching the agent's own report.</p>
+  <img src="08-azure-portal-proof.png" />
+</div>
+
+<footer>Security Template Deployment Agent — prototype test evidence</footer>
+
+</body>
+</html>
